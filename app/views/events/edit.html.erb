@@ -1,0 +1,40 @@
+<h1>予定編集</h1>
+
+<%= form_with(model: @event, local: true) do |form| %>
+  <% if @event.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@event.errors.count, "件のエラー") %>があります。</h2>
+      <ul>
+        <% @event.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p>
+    <%= form.label :title, "タイトル" %><br>
+    <%= form.text_field :title %>
+  </p>
+
+  <p>
+    <%= form.label :memo, "メモ" %><br>
+    <%= form.text_area :memo %>
+  </p>
+
+  <p>
+    <%= form.label :start_time, "開始時間" %><br>
+    <%= form.date_select :start_time %>
+  </p>
+
+  <p>
+    <%= form.label :end_time, "終了時間" %><br>
+    <%= form.date_select :end_time %>
+  </p>
+
+  <p>
+    <%= form.submit "更新" %>
+  </p>
+<% end %>
+
+<%= link_to '戻る', events_path %>
