@@ -1,0 +1,16 @@
+<h1><%= @event.title %></h1>
+
+<p><strong>メモ：</strong><br>
+  <%= @event.memo.presence || "（なし）" %>
+</p>
+
+<p>
+  <strong>開始日：</strong> <%= format_date(@event.start_time) || "" %><br>
+  <strong>終了日：</strong> <%= format_date(@event.end_time) || "" %><br>
+  <strong>終日：</strong> <%= all_day_mark(@event) %><br>
+  <strong>更新日時：</strong> <%= format_datetime(@event.updated_at) %>
+</p>
+
+<%= link_to '編集', edit_event_path(@event) %> |
+<%= link_to '削除', event_path(@event), method: :delete, data: { confirm: '本当に削除しますか？' } %> |
+<%= link_to '一覧に戻る', events_path %>

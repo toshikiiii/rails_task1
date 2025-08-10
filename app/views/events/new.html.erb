@@ -1,0 +1,46 @@
+<h1>新規予定作成</h1>
+
+<%= form_with(model: @event, local: true) do |form| %>
+
+  <% if @event.errors.any? %>
+    <div id="error_explanation" style="color: red;">
+      <h2><%= pluralize(@event.errors.count, "件のエラー") %>があります。</h2>
+      <ul>
+        <% @event.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p>
+    <%= form.label :title, "タイトル" %><br>
+    <%= form.text_field :title %>
+  </p>
+
+  <p>
+    <%= form.label :memo, "メモ" %><br>
+    <%= form.text_area :memo %>
+  </p>
+
+  <p>
+    <%= form.label :start_time, "開始時間" %><br>
+    <%= form.date_select :start_time %>
+  </p>
+
+  <p>
+    <%= form.label :end_time, "終了時間" %><br>
+    <%= form.date_select :end_time %>
+  </p>
+
+  <div class="field">
+    <%= form.label :all_day, "終日予定" %>
+    <%= form.check_box :all_day %>
+  </div>
+
+  <p>
+    <%= form.submit "保存" %>
+  </p>
+<% end %>
+
+<%= link_to '戻る', events_path %>
