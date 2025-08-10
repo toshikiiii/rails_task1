@@ -32,6 +32,11 @@
     <%= form.date_select :end_time %>
   </p>
 
+<p>
+  <%= form.label :all_day, "終日予定" %><br>
+  <%= form.check_box :all_day %>
+</p>
+  
   <p>
     <%= form.submit "更新" %>
   </p>
